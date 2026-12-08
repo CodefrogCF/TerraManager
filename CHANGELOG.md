@@ -4,6 +4,24 @@ Release changes are summarized below. Detailed contracts are in the
 [documentation](docs/project-documentation.md). Dates and historical release
 groupings are retained from the existing record.
 
+## [1.17.6] - unreleased
+
+### Fixed
+- Improve username and password autofill integration on the Shared Care login
+  page by grouping credential fields and properly completing the autofill
+  context after successful authentication.
+- Prevent duplicate Shared Care login submissions while authentication is in
+  progress.
+
+### Changed
+- Improve keyboard navigation between Shared Care login fields.
+
+### Tests
+- Add regression tests for Shared Care login autofill configuration.
+- Extend regression coverage for complete A4 Animal PDF exports to verify that
+  saved Feeding preset field labels and values are included, even when no
+  additional notes are present.
+
 ## [1.17.5]
 
 ### Added

@@ -7,15 +7,113 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:terramanager/core/database/app_database.dart';
 import 'package:terramanager/core/database/repositories/animal_repository.dart';
 import 'package:terramanager/core/database/repositories/animal_weight_repository.dart';
+import 'package:terramanager/core/database/repositories/custom_field_repository.dart';
 import 'package:terramanager/core/database/repositories/feeding_repository.dart';
+import 'package:terramanager/core/database/repositories/food_preset_repository.dart';
 import 'package:terramanager/core/database/repositories/picture_gallery_repository.dart';
 import 'package:terramanager/core/database/repositories/shedding_repository.dart';
 import 'package:terramanager/features/animals/application/local_animal_profile_pdf_loader.dart';
 import 'package:terramanager/features/custom_fields/domain/custom_field.dart';
 import 'package:terramanager/features/feedings/domain/feeding_field_values.dart';
+import 'package:terramanager/features/feedings/domain/food_preset.dart';
 import 'package:terramanager/l10n/generated/app_localizations.dart';
 
 void main() {
+  test(
+    'complete PDF content includes all four saved preset fields without notes',
+    () async {
+      final database = AppDatabase.test(NativeDatabase.memory());
+      addTearDown(database.close);
+      final boxId = await database
+          .into(database.boxes)
+          .insert(BoxesCompanion.insert(qrId: 'four-preset-fields-pdf-box'));
+      final animalId = await AnimalRepository(database).createAnimal(
+        boxId: boxId,
+        commonName: 'Kornnatter',
+        latinName: 'Pantherophis guttatus',
+        tempMin: 24,
+        tempMax: 28,
+        humidityMin: 40,
+        humidityMax: 60,
+      );
+      const templates = [
+        CustomFieldTemplate(
+          id: '11111111-1111-4111-8111-111111111111',
+          target: CustomFieldTarget.feeding,
+          type: CustomFieldType.integer,
+          label: 'Menge',
+        ),
+        CustomFieldTemplate(
+          id: '22222222-2222-4222-8222-222222222222',
+          target: CustomFieldTarget.feeding,
+          type: CustomFieldType.choice,
+          label: 'Alter',
+          options: ['2 Tage'],
+        ),
+        CustomFieldTemplate(
+          id: '33333333-3333-4333-8333-333333333333',
+          target: CustomFieldTarget.feeding,
+          type: CustomFieldType.choice,
+          label: 'Art',
+          options: ['Maus'],
+        ),
+        CustomFieldTemplate(
+          id: '44444444-4444-4444-8444-444444444444',
+          target: CustomFieldTarget.feeding,
+          type: CustomFieldType.choice,
+          label: 'Größe',
+          options: ['Baby'],
+        ),
+      ];
+      for (final template in templates) {
+        await CustomFieldRepository(database).create(template);
+      }
+      final preset = await FoodPresetRepository(database).save(
+        FoodPreset(
+          id: '55555555-5555-4555-8555-555555555555',
+          name: 'Babymaus',
+          defaults: {
+            templates[0].id: 1,
+            templates[1].id: '2 Tage',
+            templates[2].id: 'Maus',
+            templates[3].id: 'Baby',
+          },
+        ),
+        creating: true,
+      );
+      final defaults = preset.applicableDefaults(templates);
+      await FeedingRepository(database).addFeeding(
+        animalId,
+        DateTime(2026, 12, 7, 19),
+        customFields: CustomFieldPatch(
+          expectedRevision: null,
+          updates: [
+            for (final template in templates)
+              (
+                id: template.id,
+                templateRevision: template.revision,
+                value: defaults[template.id],
+              ),
+          ],
+        ),
+      );
+      final data = await LocalAnimalProfilePdfLoader(database).load(
+        animalId,
+        lookupAppLocalizations(const Locale('de')),
+        includeGallery: false,
+      );
+      final entry = data.feedings.single;
+      expect(entry.date, '07.12.2026 19:00');
+      expect(entry.notes, isNull);
+      expect(entry.fields.map((field) => (field.label, field.value)), [
+        ('Menge', '1'),
+        ('Alter', '2 Tage'),
+        ('Art', 'Maus'),
+        ('Größe', 'Baby'),
+      ]);
+    },
+  );
+
   test(
     'Standalone loads saved Feeding fields with their original labels',
     () async {

@@ -15,12 +15,14 @@ import 'package:terramanager/core/database/repositories/box_repository.dart';
 import 'package:terramanager/core/database/repositories/feeding_repository.dart';
 import 'package:terramanager/core/database/repositories/custom_field_repository.dart';
 import 'package:terramanager/core/database/repositories/food_preset_repository.dart';
+import 'package:terramanager/features/animals/application/local_animal_profile_pdf_loader.dart';
 import 'package:terramanager/features/custom_fields/domain/custom_field.dart';
 import 'package:terramanager/features/feedings/domain/feeding_field_values.dart';
 import 'package:terramanager/features/feedings/domain/food_preset.dart';
 import 'package:terramanager/features/feedings/presentation/pages/feeding_box_animals_page.dart';
 import 'package:terramanager/features/feedings/presentation/pages/feeding_history_page.dart';
 import 'package:terramanager/features/feedings/presentation/pages/feeding_scanner_page.dart';
+import 'package:terramanager/l10n/generated/app_localizations.dart';
 
 const _targetQrId = 'TM:BOX:12345678-1234-4123-8123-123456789abc';
 
@@ -288,6 +290,21 @@ void main() {
     expect(find.text('05.09.2026 14:30'), findsOneWidget);
     expect(find.text('One mouse each'), findsOneWidget);
     expect(find.text('Food · Mouse'), findsOneWidget);
+
+    // Check the real preset -> saved event -> complete PDF content path.
+    for (final animal in [firstAnimal, secondAnimal]) {
+      final profile = await LocalAnimalProfilePdfLoader(database).load(
+        animal.id,
+        lookupAppLocalizations(const Locale('de')),
+        includeGallery: false,
+      );
+      final entry = profile.feedings.single;
+      expect(entry.date, '05.09.2026 14:30');
+      expect(entry.notes, 'One mouse each');
+      expect(entry.fields.map((field) => (field.label, field.value)), [
+        ('Food', 'Mouse'),
+      ]);
+    }
   });
 
   testWidgets('ignores repeated save submissions', (tester) async {

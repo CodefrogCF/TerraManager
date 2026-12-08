@@ -97,6 +97,22 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('shared-login')), findsOneWidget);
+      final username = find.byKey(const Key('shared-username'));
+      final password = find.byKey(const Key('shared-password'));
+      final group = find
+          .ancestor(of: username, matching: find.byType(AutofillGroup))
+          .first;
+      expect(find.descendant(of: group, matching: password), findsOneWidget);
+      expect(tester.widget<TextField>(username).autofillHints, [
+        AutofillHints.username,
+      ]);
+      expect(tester.widget<TextField>(password).autofillHints, [
+        AutofillHints.password,
+      ]);
+      expect(
+        tester.widget<AutofillGroup>(group).onDisposeAction,
+        AutofillContextAction.cancel,
+      );
 
       await tester.enterText(find.byKey(const Key('shared-username')), 'hagen');
       await tester.enterText(

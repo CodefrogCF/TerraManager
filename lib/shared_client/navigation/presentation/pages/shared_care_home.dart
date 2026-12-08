@@ -3,6 +3,7 @@ import 'package:terramanager/shared_client/changes/application/shared_refresh_co
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:terramanager/l10n/app_localizations_context.dart';
 import 'package:terramanager/shared_client/animals/presentation/pages/shared_animals_page.dart';
 import 'package:terramanager/shared_client/authentication/presentation/pages/shared_login_page.dart';
@@ -254,6 +255,8 @@ class _SharedCareHomeState extends State<SharedCareHome>
     try {
       final session = await widget.api.login(username, password);
       if (!mounted) return;
+      // Only offer to save credentials after successful authentication.
+      TextInput.finishAutofillContext();
       setState(() => _session = session);
       widget.api.synchronization.setSession(session);
       await _refresh();

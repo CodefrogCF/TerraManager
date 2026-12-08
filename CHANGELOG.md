@@ -76,7 +76,7 @@ groupings are retained from the existing record.
   in Standalone and Shared Care, with timestamps and optional notes. Include
   editing, chronological history, conflict/retry protection,
   schema migration and portable backup/restore support. Open care history from
-  the Box detail toolbar, next to Edit (#238).
+  the Box detail toolbar, next to Edit.
 
 ### Changed
 
@@ -101,17 +101,17 @@ groupings are retained from the existing record.
 
 - Show bundled German/English release highlights once per version/build after an
   Android Standalone update, with manual reopening through Settings → What's new;
-  keep first-run onboarding and device-local display state separate (#252).
+  keep first-run onboarding and device-local display state separate.
 
 ## [1.16.0] - 2026-10-23
 
 ### Added
 
 - Opt-in Android feeding notifications for the local collection, off by default,
-  with contextual permission, generic private text and safe Animal navigation (#245).
+  with contextual permission, generic private text and safe Animal navigation.
 - Schedule existing interval/weekday reminders on-device; update after feeding,
   reminder, archive/delete and device-setting changes. Keep in-app reminders and
-  their independent 24-hour overview suppression (#246). Web/Shared Care do not
+  their independent 24-hour overview suppression. Web/Shared Care do not
   create additional system alerts. Android delivery can be delayed by OS restrictions.
 - Add View Animal as the first feeding-alert action in Standalone and Shared Care,
   alongside Add Feeding and the existing 24-hour overview suppression.
@@ -131,19 +131,19 @@ groupings are retained from the existing record.
 ### Added
 
 - Standalone and Shared Care: optionally show empty Boxes last while preserving
-  the selected sort within each group; the setting defaults to off (#235).
+  the selected sort within each group; the setting defaults to off.
 - Standalone and Shared Care: tap an Animal overview feeding alert to add a
   Feeding or hide its overview alerts for 24 hours. Suppression is personal to
-  each Shared Care account; schedules and detail reminders stay active (#233).
+  each Shared Care account; schedules and detail reminders stay active.
 - Optional cropped/optimized pictures during Shared Care Animal/Box creation;
-  retry an uncertain upload without creating a duplicate record (#232).
+  retry an uncertain upload without creating a duplicate record.
 
 ### Changed
 
 - Place the Box scanner above Create Box and Feeding Mode above Create Animal;
-  use the same archive icon in both overviews (#236, #237).
-- Remove Standalone overview Rename actions; names remain editable through Edit (#231).
-- Remove overdue-summary top/bottom outlines in both modes (#234).
+  use the same archive icon in both overviews.
+- Remove Standalone overview Rename actions; names remain editable through Edit.
+- Remove overdue-summary top/bottom outlines in both modes.
 
 ## [1.15.2-1.15.4] - 2026-10-16
 
@@ -152,30 +152,30 @@ groupings are retained from the existing record.
 - Shared Care: committed revisions, targeted refresh, authenticated SSE and
   conditional fallback with reconnect/resume/restore handling; preserve drafts,
   conflict protection and bounded resources. Evaluation and integrated Pi/browser
-  acceptance are recorded for #186 and #226-#230.
+  acceptance are recorded.
 - Export an Animal as a width-adjustable label or a complete A4 profile with
   Feeding, Shedding and Weight histories, in Standalone and Shared Care; include
-  the favorite picture and optionally the complete gallery (#141).
+  the favorite picture and optionally the complete gallery.
 - Offer to restore an archived Box after scanning its QR code in Standalone and
-  Shared Care (#219).
+  Shared Care.
 
 ### Changed
 
 - Keep Animal labels compact with a square favorite picture and shorter field
   labels; arrange optional A4 gallery pictures chronologically, including the
-  primary picture, with four original-aspect images per page (#141).
+  primary picture, with four original-aspect images per page.
 - Place Restore Box above permanent deletion in Standalone archived Box details
-  and remove the separate top restore button (#220).
+  and remove the separate top restore button.
 - Migrate Android compilation to AGP Built-in Kotlin and compatible save/scanner
   plugins; retain the Flutter-required `android.newDsl=false` flag for a separate
-  Android DSL migration (#212).
+  Android DSL migration.
 
 ### Fixed
 
-- Mark due Animals in the compact Shared Care overview (#217).
-- Accept manual entry of the current Feeding time in Shared Care (#218).
+- Mark due Animals in the compact Shared Care overview.
+- Accept manual entry of the current Feeding time in Shared Care.
 - Keep the localized backup information title readable on narrow screens and
-  with enlarged text, including German "Sicherungsinformationen" (#216).
+  with enlarged text, including German "Sicherungsinformationen".
 
 ## [1.15.1] - 2026-10-02
 
@@ -192,7 +192,7 @@ groupings are retained from the existing record.
 
 - add optional password-protected portable backups to standalone and Shared Care with
   Argon2id, framed AES-256-GCM authentication, fresh salt/nonce material and encrypted
-  pre-restore safety copies — Issues #203-#207
+  pre-restore safety copies
 - keep the existing portable ZIP as the authenticated container payload and continue
   to import supported unencrypted Backup Format 1 and 2 archives
 - add QR-based Box selection beside the New Animal dropdown in standalone and Shared
@@ -206,17 +206,17 @@ groupings are retained from the existing record.
   Previous/Next, keyboard arrows, position counters and horizontal swipes at normal
   scale while preserving zoomed panning
 - prepare localized, feature-focused standalone Play Store screenshots with synthetic
-  demonstration data and reusable editable sources — Issues #180 and #181
+  demonstration data and reusable editable sources
 - offer an optional Android Settings link to rate TerraManager, preferring the Play
   Store app with an HTTPS browser fallback and without automatic prompts, telemetry, a
-  new permission or a new dependency — Issue #182
+  new permission or a new dependency
 
 ### Changed
 
 - organize Shared Care client pages, widgets and API methods by feature and split
   server routing, application commands, authentication and persistence modules without
   changing API contracts, collection schema, portable backups or visible workflows;
-  retain previous import paths as compatibility exports — Issue #185
+  retain previous import paths as compatibility exports
 - remove redundant Rename entries from Shared Care Box and Animal menus; validated
   name changes remain available through Edit and standalone menus are unchanged
 - keep Shared Care password processing client-side for portable backup protection; the
@@ -252,20 +252,20 @@ groupings are retained from the existing record.
 ### Added
 
 - persist server-owned audit metadata for authenticated Shared Care collection and
-  account changes — Issue #177
+  account changes
 - retain stable actor identifiers and username/role snapshots without storing notes,
   pictures, passwords or session tokens; commit mutations and audit records together
   and retain audit history for 365 days
 - add the Shared Care Manage accounts screen with username/role editing, optional
-  password reset, deactivation/reactivation and confirmed removal — Issue #178
+  password reset, deactivation/reactivation and confirmed removal
 - revoke affected sessions after account changes, protect the last active
   administrator and retain previous audit attribution after account removal
 - add an administrator-only Audit viewer under Shared server Settings with merged
   collection/account events, date/name/action filters, seek pagination and responsive
-  localized states — Issue #179
+  localized states
 - allow administrators to initialize a genuinely empty Shared Care collection from a
   portable backup without downloading an empty safety copy; populated collections
-  retain the safety-token requirement — Issue #176
+  retain the safety-token requirement
 - show current Animal thumbnails in QR Feeding Mode for standalone and Shared Care,
   with the existing fallback for missing pictures
 
@@ -320,7 +320,7 @@ groupings are retained from the existing record.
 - align Shared Care overview controls more closely with standalone workflows and keep
   Big Picture Mode in Settings
 - reuse Shared Care overview pictures while scrolling, sorting, switching layouts and
-  polling unchanged media IDs — Issue #184
+  polling unchanged media IDs
 - renew the picture snapshot when an overview opens, after returning from details or
   after manual Reload
 - limit the Shared Care overview cache to 128 entries and 32 MiB of compressed
